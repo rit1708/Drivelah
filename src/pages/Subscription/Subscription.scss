@@ -1,0 +1,364 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.subscription {
+  flex: 1;
+  padding: $spacing-xl;
+  background-color: $background-off-white; // #FCFCFC exact from specs
+
+  &--desktop {
+    .subscription__container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+  }
+
+  &--mobile {
+    padding: $spacing-md;
+
+    .subscription__container {
+      max-width: 100%;
+    }
+  }
+
+  &__container {
+    background-color: $background-white;
+    border-radius: $radius-lg;
+    padding: $spacing-xl; // Reduced from 2xl
+    box-shadow: $shadow-sm;
+
+    @include mobile {
+      padding: $spacing-lg;
+    }
+  }
+
+  &__header {
+    margin-bottom: $spacing-xl;
+  }
+
+  &__title {
+    font-size: 37.33px; // 28pt exact from specs
+    font-weight: $font-weight-black; // 900 from specs
+    color: $primary-teal-dark; // #026786 from specs
+    margin-bottom: $spacing-sm;
+    line-height: 56px; // Exact from specs
+    letter-spacing: -0.31px; // -31.25 from specs (converted)
+    font-family: $font-family;
+
+    @include mobile {
+      font-size: 28px; // Slightly smaller for mobile
+      line-height: 42px;
+    }
+  }
+
+  &__subtitle {
+    font-size: 24px; // 18pt from specs (not 20pt)
+    color: $text-primary; // #4A4A4A from specs
+    margin-top: $spacing-sm;
+    line-height: 1.5;
+    font-weight: $font-weight-medium; // 500 from specs
+  }
+
+  &__content {
+    margin-top: $spacing-xl;
+  }
+
+  &__section-title {
+    font-size: 24px; // 18pt from specs (not 20pt)
+    font-weight: $font-weight-medium; // 500 from specs
+    color: $text-primary; // #4A4A4A from specs
+    margin-bottom: $spacing-md; // Reduced from lg
+    line-height: 1.5;
+  }
+
+  &__plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: $spacing-md; // Reduced from lg
+    margin-bottom: $spacing-xl;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: $spacing-md;
+    }
+  }
+
+  &__plan-card {
+    @include card;
+    cursor: pointer;
+    transition: all $transition-base;
+    border: 1px solid $border-color; // Default border (1px, not 2px)
+
+    &:hover:not(.subscription__plan-card--disabled) {
+      border-color: $primary-teal;
+      box-shadow: $shadow-sm; // Lighter shadow
+    }
+
+    &--selected {
+      border: 1px solid $primary-teal; // Thin teal border (1px, not 2px)
+      background-color: rgba(0, 163, 173, 0.05); // #00A3AD with 5% opacity
+      box-shadow: none; // No shadow when selected
+    }
+
+    &--disabled {
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $blue-accent;
+      outline-offset: 2px;
+    }
+  }
+
+  &__plan-header {
+    @include flex-between;
+    margin-bottom: $spacing-md; // Reduced from lg
+    padding-bottom: $spacing-md;
+    border-bottom: 1px solid $border-color;
+  }
+
+  &__plan-name {
+    font-size: 24px; // 18pt from specs (not 20pt)
+    font-weight: $font-weight-medium; // 500 from specs
+    color: $text-primary; // #4A4A4A from specs
+    line-height: 1.5;
+  }
+
+  &__plan-price {
+    font-size: 24px; // 18pt from specs
+    font-weight: $font-weight-medium; // 500 from specs (not bold)
+    color: $text-primary; // #4A4A4A from specs (not dark teal)
+  }
+
+  &__plan-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+
+  &__plan-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-sm;
+    font-size: 21.33px; // 16pt from specs (not 18pt)
+    color: $text-secondary; // #707070 from specs (not primary)
+    line-height: 1.5;
+    font-weight: $font-weight-medium; // 500 from specs
+  }
+
+  &__feature-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    width: 20px;
+    height: 20px;
+
+    &--info {
+      width: 14px;
+      height: 14px;
+    }
+
+    &--check {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  &__info {
+    font-size: 21.33px; // 16pt from specs (not 18pt)
+    color: $text-primary; // #4A4A4A from specs
+    line-height: 1.5;
+    margin-bottom: $spacing-md;
+    font-weight: $font-weight-medium; // 500 from specs
+  }
+
+  &__link {
+    color: $blue-accent;
+    text-decoration: underline;
+
+    &:hover {
+      color: $primary-teal;
+    }
+  }
+
+  &__addons {
+    margin-top: $spacing-2xl;
+    margin-bottom: $spacing-xl;
+    padding-top: $spacing-xl;
+    border-top: 1px solid $border-color;
+  }
+
+  &__addons-list {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+    margin-top: $spacing-md;
+  }
+
+  &__addon-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    padding: $spacing-sm $spacing-md; // Reduced vertical padding
+    border: 1px solid $border-color;
+    border-radius: $radius-md;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    &:hover:not(.subscription__addon-item--disabled) {
+      border-color: $primary-teal;
+      background-color: rgba(0, 163, 173, 0.05); // #00A3AD with 5% opacity
+    }
+
+    &--selected {
+      border-color: $primary-teal; // Teal border for selected addon
+      background-color: rgba(0, 163, 173, 0.05); // #00A3AD with 5% opacity
+    }
+
+    &--disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  &__addon-radio {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: $primary-teal; // Teal accent for radio buttons
+  }
+
+  &__addon-coming-soon {
+    position: absolute;
+    top: $spacing-sm;
+    right: $spacing-sm;
+    background-color: $text-light; // #B2B2B2
+    color: $background-white; // #FFFFFF
+    font-size: $font-size-xs;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $radius-sm;
+    z-index: 1;
+    font-weight: $font-weight-medium;
+  }
+
+  &__addon-content {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    flex: 1;
+  }
+
+  &__addon-name {
+    font-size: 21.33px; // 16pt from specs (not 18pt)
+    color: $text-primary; // #4A4A4A from specs
+    font-weight: $font-weight-medium; // 500 from specs
+  }
+
+  &__addon-price {
+    font-size: 21.33px; // 16pt from specs (not 18pt)
+    color: $text-primary; // #4A4A4A from specs
+    font-weight: $font-weight-medium; // 500 from specs
+  }
+
+  &__card-details {
+    margin-top: $spacing-2xl;
+    margin-bottom: $spacing-xl;
+    padding-top: $spacing-xl;
+    border-top: 1px solid $border-color;
+  }
+
+  &__card-form {
+    margin-top: $spacing-md;
+  }
+
+  &__card-field {
+    margin-bottom: $spacing-md;
+    position: relative;
+
+    &--full {
+      width: 100%;
+    }
+
+    &--with-icon {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+    }
+  }
+
+  &__card-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  &__card-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-md;
+  }
+
+  &__card-input {
+    flex: 1;
+    padding: $spacing-sm $spacing-md; // Reduced vertical padding
+    border: 1px solid $border-color; // #E6E6E6
+    border-radius: $radius-md;
+    font-size: 21.33px; // 16pt from specs (not 18pt)
+    font-family: $font-family;
+    color: $text-primary; // #4A4A4A from specs
+    background-color: $background-white; // #FFFFFF
+    transition: border-color $transition-fast;
+
+    &:focus {
+      border-color: $primary-teal; // #00A3AD
+      outline: none;
+    }
+
+    &::placeholder {
+      color: $text-light; // #B2B2B2
+      font-size: 24px; // 18pt from specs
+    }
+  }
+
+  &__card-info {
+    font-size: 24px; // 18pt from specs
+    color: $text-primary; // #4A4A4A from specs
+    line-height: 1.5;
+    margin-top: $spacing-md;
+    margin-bottom: 0;
+    font-weight: $font-weight-medium; // 500 from specs
+  }
+
+  &__frozen-message {
+    background-color: rgba(255, 193, 7, 0.1);
+    border-left: 4px solid $yellow-button;
+    padding: $spacing-md;
+    border-radius: $radius-sm;
+    margin-bottom: $spacing-lg;
+
+    p {
+      color: $text-primary;
+      font-size: $font-size-base;
+      margin: 0;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: $spacing-2xl;
+    padding-top: $spacing-xl;
+    border-top: 1px solid $border-color;
+
+    @include mobile {
+      margin-top: $spacing-xl;
+    }
+  }
+
+  &__next-button {
+    min-width: 120px;
+  }
+}
+
